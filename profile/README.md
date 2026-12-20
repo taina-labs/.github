@@ -2,7 +2,7 @@
 
 A caixa de uma comunidade que decidiu cuidar dos próprios dados.
 
-O Tainá é uma nuvem privada e auto-hospedada para comunidades que querem guardar arquivos e fotos sem depender de uma grande plataforma. Uma caixa serve uma comunidade: as pessoas entram por convite, guardam o que é seu na `casa` e colocam na `praça` o que querem partilhar.
+O Tainá é uma nuvem privada e auto-hospedada, em desenvolvimento, para comunidades que querem guardar arquivos e fotos sem depender de uma grande plataforma. Uma caixa serve uma comunidade: as pessoas entram por convite, guardam o que é seu na `casa` e colocam na `praça` o que querem partilhar.
 
 O nome vem do Tupi-Guarani e significa "estrela da manhã", aquela que guia os viajantes no fim da noite. Os nomes dos subsistemas seguem essa mesma escolha cultural: Ybira, Jaci, Maracá, Nhaman, Guará e outros que poderão aparecer com o tempo.
 
@@ -20,23 +20,32 @@ Isso não exige que toda pessoa entenda de servidores. O produto precisa ser com
 - `casa` privada por padrão e `praça` compartilhada por escolha explícita.
 - Contas, convites, pedidos de acesso e concessões reversíveis.
 - Mural e saúde da comunidade, sem telemetria enviada para fora.
-- API JSON v1 e app Flutter para iOS e Android.
 - Backup local e restauração, imagens multi-arch e instalação guiada.
+
+O código também contém uma API JSON v1 e o app Flutter Okena para iOS e Android. Eles não fazem parte do produto web entregue pelo `1.0.0`.
 
 A `casa` local é protegida por regras de software e confiança em quem opera a caixa. Quem tem root na máquina pode ler os arquivos. O projeto não apresenta isso como criptografia ponta a ponta.
 
-## Rumo ao 1.0.0
+## O marco 1.0.0
 
-O próximo marco fecha o ciclo **capturar, guardar e recuperar**:
+O próximo marco fecha o **Cofre da Comunidade web**, para capturar, guardar, organizar e recuperar arquivos e fotos pelo navegador:
 
-- **No aparelho:** o app envia o rolo de câmera para a `casa`, em iOS e Android, sem publicar nada automaticamente na `praça`.
-- **Na caixa:** arquivos e fotos continuam disponíveis na rede e na interface da comunidade.
-- **Fora da caixa:** um backup incremental é cifrado antes de ir para o destino externo, para que o provedor não leia seu conteúdo.
-- **Na recuperação:** kits aleatórios equivalentes permitem abrir o cofre e restaurar uma instalação nova. Não existe chave de resgate da mantenedora.
+- Upload e organização de arquivos, pastas e fotos nas zonas `casa` e `praça`.
+- Autenticação, convites e recuperação de acesso.
+- Mural e Painel de Saúde da comunidade.
+- Backup local e restauração fria pela instalação.
 
-Os clientes precisam passar em simulador iOS e emulador Android locais. Instalação, atualização, backup e restore também precisam de ensaios com pessoas e comunidades reais. O [ensaio público](https://github.com/taina-labs/tekoa/blob/main/guias/ensaio-mvp-vm-macos.md) registra o que já passou e o que ainda falta, sem transformar VM em Raspberry Pi nem resultado qualitativo em benchmark.
+Antes do lançamento, ainda é preciso terminar ajustes do produto e validar instalação, atualização, backup e restauração com pessoas não técnicas e comunidades reais. O [ensaio público](https://github.com/taina-labs/tekoa/blob/main/guias/ensaio-mvp-vm-macos.md) registra o que já passou e o que ainda falta, sem transformar VM em Raspberry Pi nem resultado qualitativo em benchmark.
 
-E2E, espelho bidirecional e propagação de exclusões não fazem parte desse corte.
+E2E, app Flutter, espelho do rolo da câmera, backup cifrado fora da caixa, kits de recuperação, espelho bidirecional e propagação de exclusões não fazem parte desse corte. Não há uma data prometida para o lançamento.
+
+## Direção para o 1.1.0
+
+- App Okena para iOS e Android, incluindo o envio unidirecional do rolo de câmera para a `casa`, sem publicar automaticamente na `praça`.
+- Backup cifrado antes de sair da caixa, kits de recuperação equivalentes e uma interface guiada para restaurar uma instalação nova. Não existe chave de resgate da mantenedora.
+- Interface local para as métricas da caixa, sem envio de telemetria para serviços externos.
+
+Essas frentes são uma direção, não uma promessa de data nem recursos disponíveis hoje.
 
 ## Como o ecossistema pode crescer
 
@@ -45,7 +54,7 @@ O cofre é o começo, não uma promessa de que todos estes serviços já existem
 - **Maracá:** identidade, convites, papéis e permissões.
 - **Ybira:** arquivos, pastas, zonas, cotas e armazenamento.
 - **Jaci:** galeria e linha do tempo sobre os arquivos do Ybira.
-- **Nhaman:** instalação, saúde, backup e operação da caixa.
+- **Nhaman:** saúde, backup e operação da caixa. A instalação e a atualização usam o Oka.
 - **Guará:** chat futuro. A assembleia pode aparecer nesse fluxo, mantendo regras próprias para propostas, votos e quórum.
 - **Araci e Arapa:** ideias de longo prazo para vídeo, música e áudio.
 - **Ka'a e Karai:** ideias para casa inteligente e monitoração.
@@ -62,8 +71,9 @@ Busca, backup pessoal portátil e outras melhorias vêm depois do `1.0.0`, orien
 
 ## Documentação e código
 
+- [Site público](https://taina.dev.br): apresentação do projeto, guias de uso e estado atual.
 - [Tekoá](https://github.com/taina-labs/tekoa): documentação, guias e roadmap, a fonte de verdade do projeto.
 - [Tainá](https://github.com/taina-labs/taina): caixa, API e app Flutter.
 - [Como contribuir](https://github.com/taina-labs/tekoa/blob/main/CONTRIBUTING.md).
 
-O projeto é aberto sob AGPL-3.0. Contato: [zoey.spessanha@zeetech.io](mailto:zoey.spessanha@zeetech.io).
+O projeto é aberto sob AGPL-3.0. Contato: [ola-taina@zeetech.io](mailto:ola-taina@zeetech.io).
